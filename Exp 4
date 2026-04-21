@@ -1,0 +1,99 @@
+Experiment– 4
+Write a java program to perform various operations on circular linked list
+Program
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        next = null;
+    }
+}
+
+class CircularLinkedList {
+    Node head = null;
+    Node tail = null;
+
+    // Insert at end
+    void insert(int data) {
+        Node newNode = new Node(data);
+
+        if (head == null) {
+            head = newNode;
+            tail = newNode;
+            tail.next = head;
+        } else {
+            tail.next = newNode;
+            tail = newNode;
+            tail.next = head;
+        }
+    }
+
+    // Delete a node
+    void delete(int key) {
+        Node current = head;
+        Node prev = null;
+
+        if (head == null)
+            return;
+
+        do {
+            if (current.data == key) {
+
+                if (current == head) {
+                    head = head.next;
+                    tail.next = head;
+                } else if (current == tail) {
+                    tail = prev;
+                    tail.next = head;
+                } else {
+                    prev.next = current.next;
+                }
+                return;
+            }
+            prev = current;
+            current = current.next;
+
+        } while (current != head);
+    }
+
+    // Display
+    void display() {
+        Node temp = head;
+
+        if (head == null)
+            return;
+
+        do {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        } while (temp != head);
+
+        System.out.println();
+    }
+
+    public static void main(String args[]) {
+        CircularLinkedList list = new CircularLinkedList();
+
+        list.insert(10);
+        list.insert(20);
+        list.insert(30);
+        list.insert(40);
+
+        System.out.println("Circular Linked List:");
+        list.display();
+
+        list.delete(20);
+
+        System.out.println("After deleting 20:");
+        list.display();
+    }
+}
+
+Output
+Circular Linked List:
+10 20 30 40
+
+After deleting 20:
+10 30 40
